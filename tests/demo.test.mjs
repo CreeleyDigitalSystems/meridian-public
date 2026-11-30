@@ -155,9 +155,33 @@ test('request target parsing refuses invalid or unexpected URL forms without thr
   assert.equal(allowed.searchParams.get('limit'), '20');
 });
 
+test('public history pages require one contiguous chain anchored to a verified revision', async () => {
+  const { PublicHistorySchema, validatePublicHistoryPage } = await import('../packages/world-schema/src/public-world.ts');
+  const streamId = '00000000-0000-4000-8000-000000000001',
+    otherStreamId = '00000000-0000-4000-8000-000000000002',
+    revisions = ['1'.repeat(64), '2'.repeat(64), '3'.repeat(64)],
+    event = (cursor, previousRevision, revision, eventStreamId = streamId) => ({ schemaVersion: 1, streamId: eventStreamId, cursor, previousRevision, revision, minute: cursor, operations: [] }),
+    events = [event(3, revisions[1], revisions[2]), event(2, revisions[0], revisions[1])],
+    page = { schemaVersion: 1, scope: 'public-world-history', streamId, asOfCursor: 3, events, nextCursor: 2 },
+    anchor = { streamId, cursor: 3, revision: revisions[2] };
+  assert.deepEqual(validatePublicHistoryPage(page, anchor), page);
+  assert.doesNotThrow(() => PublicHistorySchema.parse({ ...page, events: [events[1]], nextCursor: null }));
+  assert.deepEqual(validatePublicHistoryPage({ ...page, events: [], nextCursor: null }, anchor).events, []);
+  for (const invalid of [
+    { ...page, events: [{ ...events[0], streamId: otherStreamId }, events[1]] },
+    { ...page, events: [events[0], { ...events[1], cursor: 3 }] },
+    { ...page, events: [events[1], events[0]] },
+    { ...page, events: [events[0], { ...events[1], cursor: 1 }] },
+    { ...page, events: [{ ...events[0], cursor: 4 }, events[1]] },
+    { ...page, events: [events[0], { ...events[1], revision: '4'.repeat(64) }] },
+    { ...page, nextCursor: 1 }
+  ]) assert.throws(() => validatePublicHistoryPage(invalid, anchor));
+  assert.throws(() => validatePublicHistoryPage(page, { ...anchor, revision: '4'.repeat(64) }));
+});
+
 test('Saved-world changes uses the exact viewer headers and returns bounded same-stream history at a verified head', async () => {
   const { startDemo } = await engine();
-  const { applyPublicEvent, validatePublicSnapshot, PublicHistorySchema } = await import('../packages/world-schema/src/public-world.ts');
+  const { applyPublicEvent, validatePublicSnapshot, PublicHistorySchema, validatePublicHistoryPage } = await import('../packages/world-schema/src/public-world.ts');
   const directory = mkdtempSync(join(scratch, 'viewer-history-'));
   let demo;
   try {
@@ -183,6 +207,7 @@ test('Saved-world changes uses the exact viewer headers and returns bounded same
     for (const event of page.events.filter(event => event.cursor > baseline.cursor).reverse()) replayed = await applyPublicEvent(replayed, event);
     assert.equal(replayed.cursor, page.asOfCursor);
     assert.equal(replayed.revision, page.events[0].revision);
+    assert.deepEqual(validatePublicHistoryPage(page, replayed), page);
     assert.ok(replayed.minute >= baseline.minute + 3);
     const current = await validatePublicSnapshot(await (await fetch(origin + '/world')).json());
     assert.equal(current.streamId, page.streamId);

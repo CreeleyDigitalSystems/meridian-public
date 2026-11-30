@@ -688,7 +688,27 @@ export const PublicHistorySchema = z.object({
   asOfCursor: integer,
   events: z.array(PublicEventSchema).max(100),
   nextCursor: positive.nullable()
-}).strict();
+}).strict().superRefine((page, context) => {
+  for (let index = 0; index < page.events.length; index++) {
+    const event = page.events[index]!,
+      newer = page.events[index - 1];
+    if (event.streamId !== page.streamId) context.addIssue({ code: 'custom', message: 'history event stream mismatch', path: ['events', index, 'streamId'] });
+    if (event.cursor > page.asOfCursor) context.addIssue({ code: 'custom', message: 'history event beyond verified head', path: ['events', index, 'cursor'] });
+    if (newer && event.cursor !== newer.cursor - 1) context.addIssue({ code: 'custom', message: 'history events must be contiguous newest first', path: ['events', index, 'cursor'] });
+    if (newer && newer.previousRevision !== event.revision) context.addIssue({ code: 'custom', message: 'history revision chain mismatch', path: ['events', index, 'revision'] });
+  }
+  const oldest = page.events.at(-1);
+  if (page.nextCursor !== null && page.nextCursor !== oldest?.cursor) context.addIssue({ code: 'custom', message: 'history cursor must identify the oldest event', path: ['nextCursor'] });
+});
+export type PublicHistory = z.infer<typeof PublicHistorySchema>;
+export type PublicHistoryAnchor = Pick<PublicSnapshot, 'streamId' | 'cursor' | 'revision'>;
+/** A first history page is displayable only when its newest event reaches a separately verified head. */
+export function validatePublicHistoryPage(input: unknown, anchor: PublicHistoryAnchor): PublicHistory {
+  const page = PublicHistorySchema.parse(input),
+    newest = page.events[0];
+  if (page.streamId !== anchor.streamId || page.asOfCursor !== anchor.cursor || newest && (newest.cursor !== anchor.cursor || newest.revision !== anchor.revision)) throw new Error('public history anchor mismatch');
+  return page;
+}
 export const PublicDiscoverySchema = z.object({
   schemaVersion: z.literal(1),
   scope: z.literal('public-world-observations'),
