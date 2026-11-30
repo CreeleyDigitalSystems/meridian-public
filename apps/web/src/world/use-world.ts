@@ -14,6 +14,8 @@ export interface WorldRuntimeState {
   facts: readonly PublicFact[];
   /** Bounded presentation subset of already validated events, never a substitute replay ledger. */
   recentChanges: readonly {cursor: number; minute: number; operations: readonly PublicOperation[]}[];
+  /** Snapshot and SSE heads whose revisions passed the public projection validators. */
+  verifiedRevisions: readonly Pick<PublicSnapshot, 'streamId' | 'cursor' | 'revision'>[];
   projection: PublicCityView | null;
   connection: WorldConnection;
   lastVerifiedAt: string | null;
@@ -36,6 +38,7 @@ export function WorldRuntimeProvider({
   const [state, setState] = useState<WorldRuntimeState>({
     facts: [],
     recentChanges: [],
+    verifiedRevisions: [],
     projection: null,
     connection: 'reconnecting',
     lastVerifiedAt: null
@@ -65,10 +68,12 @@ export function WorldRuntimeProvider({
       const highlights = event ? groupPublicChanges(event.operations).highlights : [];
       const outcomes = new Set(['trial.state','artifact.state','grant.state','method.state','design.state','assembly-job.state','transit.state','construction.state','project.state','venture.state']);
       const result = (op: PublicOperation) => op.op === 'put' && outcomes.has(op.fact.code);
-      const operations = [...highlights.filter(result), ...highlights.filter(op => !result(op))].slice(0, 24);
+      const operations = [...highlights.filter(result), ...highlights.filter(op => !result(op))].slice(0, 24),
+        verified = { streamId: s.streamId, cursor: s.cursor, revision: s.revision };
       setState(current => ({
         facts: s.facts,
         recentChanges: event ? [...current.recentChanges.filter(e => e.cursor !== event.cursor), {cursor: event.cursor, minute: event.minute, operations}].slice(-12) : [],
+        verifiedRevisions: event && current.verifiedRevisions.at(-1)?.streamId === s.streamId ? [...current.verifiedRevisions.filter(head => head.cursor !== s.cursor), verified].slice(-128) : [verified],
         projection: publicCityView(s),
         connection: 'live',
         lastVerifiedAt: runtime.now().toISOString()

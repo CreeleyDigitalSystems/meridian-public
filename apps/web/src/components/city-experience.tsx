@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, useRef } from 'react';
 import { FOUNDING_TERRAIN_VERSION, generateWorld } from '@meridian/procedural-world';
 import { idle } from '@meridian/mobile-controls';
 import { cityHomeView, createWalkInput, walkCommandForKey, type CityView, type CityLight, type HomeViewUnavailableReason, type ObserverNote, type WalkCommand } from '@meridian/visual-world';
-import { PublicHistorySchema, type PublicEvent } from '@meridian/world-schema/public-world';
+import { PublicHistorySchema, validatePublicHistoryPage, type PublicEvent } from '@meridian/world-schema/public-world';
 import { choiceOriginLabel, groupPublicChanges, publicChangeText } from '../world/public-history.js';
 import { label, residentKey, placeKey } from '../world/public-world.js';
 import { useWorld } from '../world/use-world.js';
@@ -81,7 +81,8 @@ const walkPad: {
 export function CityExperience() {
   const {
     projection,
-    connection
+    connection,
+    verifiedRevisions
   } = useWorld();
   const [presentation, setPresentation] = useState<'map' | '3d'>(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('view') === 'map' ? 'map' : '3d');
   const [activityOpen, setActivityOpen] = useState(true);
@@ -120,6 +121,8 @@ export function CityExperience() {
     lastInspected = useRef<string | null>(null);
   const latestProjection = useRef(projection);
   latestProjection.current = projection;
+  const latestVerifiedRevisions = useRef(verifiedRevisions);
+  latestVerifiedRevisions.current = verifiedRevisions;
   const residentButtons = useRef(new Map<string, HTMLButtonElement>());
   const [trail, setTrail] = useState<string[]>([]),
     [historyRefresh, setHistoryRefresh] = useState(0);
@@ -272,18 +275,20 @@ export function CityExperience() {
       const page = PublicHistorySchema.parse(await response.json());
       if (page.streamId !== projection.streamId) throw Error();
       // History reads the service's current head, independently of the opening snapshot.
-      // Give the verified SSE projection a bounded chance to catch that same-stream head.
+      // Give the verified SSE projection a bounded chance to validate that same-stream head.
       for (let wait = 0; active && wait < 100; wait++) {
         const current = latestProjection.current;
         if (!current || current.streamId !== page.streamId) return;
-        if (current.cursor >= page.asOfCursor) break;
+        if (latestVerifiedRevisions.current.some(head => head.streamId === page.streamId && head.cursor === page.asOfCursor)) break;
         await new Promise(resolve => setTimeout(resolve, 50));
       }
       const current = latestProjection.current;
       if (!active || !current || current.streamId !== page.streamId) return;
-      if (current.cursor < page.asOfCursor) throw Error();
+      const anchor = latestVerifiedRevisions.current.find(head => head.streamId === page.streamId && head.cursor === page.asOfCursor);
+      if (!anchor) throw Error();
+      const verifiedPage = validatePublicHistoryPage(page, anchor);
       if (active) {
-        setHistory(page.events);
+        setHistory(verifiedPage.events);
         setHistoryState('Changes since the public baseline');
       }
     }).catch(() => {
