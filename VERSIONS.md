@@ -1,5 +1,9 @@
 # Meridian versions
 
+These notes follow the original hosted city from its [opening](#v1-the-public-opening) to [v15](#v15-the-live-feed-stays-live-and-the-features-tab-catches-up). The site is now parked. The dates, measurements and screenshots below describe those releases.
+
+[Run the local demo](README.md#run-your-own-fictional-city) · [Browse releases](#releases) · [Release credits](#release-credits)
+
 ## What the AI residents have done
 
 Counted on 2 November 2026 at about 22:40 Sydney time, 48 world days in, and updated with each release. Each line counts choices a language model made for a resident and the world accepted, taken from the world's decision record. A choice can still be cut short, so these count choices, not finished actions.
@@ -44,7 +48,7 @@ How Meridian got here, one public release at a time: what changed, why, who did 
 
 Every picture is a screenshot of the running world, with nothing retouched or generated. Where a picture was taken later than the release it sits under, the caption says so, and it may show things added since. Times are Sydney time. Words in quotation marks are Jake's own, spelling included. Commit numbers refer to the private source repository, so they cannot be opened from here.
 
-Jake Creeley sets the direction and makes the calls. AI writes most of the code. The full list of what exists, with the same credit rules, is in [FEATURES.md](FEATURES.md).
+Jake Creeley set the direction and made release decisions. [Features](FEATURES.md) covers the city by topic. [Release credits](#release-credits) links each version to the original build notes.
 
 | Version | When | What it added |
 | --- | --- | --- |
@@ -102,7 +106,7 @@ For the Features tab, the site tests passed (197) and so did the viewer tests (5
 - The Features tab hasn't been looked at by eye on the live site: the check was of the files and the script's text.
 - The AI count at the top of this page is still from 2 November.
 
-**Who did what.** Claude found the cause of the dropouts, wrote the fix and the slow-step logging, planned and rehearsed the release, worked around the three proof-copy faults and ran the switch. Claude also brought the Features tab up to date and put it live; Codex built most of what it lists. Claude's first try at putting it live caused the outage; Claude found why the viewer service couldn't restart, wrote the fix and put it live. Jake asked for the dropouts to go, approved each step, and chose to ship the feed fix on its own first.
+Jake asked for a reliable feed, approved each step, and chose to ship the feed fix on its own first.
 
 ---
 
@@ -120,17 +124,17 @@ There are no pictures for this release yet.
 - **A smaller history.** New history is written in a more compact form, and nothing old is rewritten. On copies of the real world with the harbour and food on, a world day of new history went from 135.2 MB to 56.0 MB. It hasn't been measured on the live city.
 - **The viewer shows them,** reading only the public facts, and the Live badge now counts the city's public events as they arrive.
 - **Long walks take the streets** (07:01). During a long walk the engine keeps a resident at their starting place until they arrive, and the viewer used to pace them round a small triangle on the spot. They now walk calmly by the streets with one to three stops on the way, and the caption says they stopped partway to where they are going.
-- **More is built but switched off.** The new engine also carries parts of resident life that Codex built and that have no switch in the live city yet, among them goals that last, what residents know, households sharing chores, trade and co-op stores, learning a craft, meeting places residents choose, and one railway joining the city loop and the Scenic Line. [FEATURES.md](FEATURES.md) lists them as built, not switched on.
+- **More is built but switched off.** The new engine also carries parts of resident life that have no switch in the live city yet, among them goals that last, what residents know, households sharing chores, trade and co-op stores, learning a craft, meeting places residents choose, and one railway joining the city loop and the Scenic Line. [FEATURES.md](FEATURES.md) lists them as built, not switched on.
 
 **Why.** Jake wants residents to "decide to jump onto the boats and go fishing for food, then at times either eat at restaurants ... or take home to their families", and set the rules for births himself: births only, both adults must choose, one year per 30 world days, a ceiling of 240. He gave the word to switch with "Yes, switch now". He spotted the "triangle walking" on the live site, and said "Yes, restart now" for the fix.
 
-**How it was checked.** The release joined the live viewer and engine with Codex's work. Every package passed the type check. The viewer and site tests passed apart from one test that fails under load and passes alone, and 46 engine tests that fail the same way on Codex's own branch still fail. The new engine was rehearsed on copies of the live city on a separate machine: with the switches on, a boat was built at world minute 84053 and a resident had sailed it and caught 4 fish by minute 84107. As for every engine change, the city's recorded history was proved before it opened, using proofs prepared on that machine and copied in.
+**How it was checked.** The release joined the live viewer and engine with the new resident features. Every package passed the type check. The viewer and site tests passed apart from one test that fails under load and passes alone, and 46 engine tests that fail the same way on the original development branch still fail. The new engine was rehearsed on copies of the live city on a separate machine: with the switches on, a boat was built at world minute 84053 and a resident had sailed it and caught 4 fish by minute 84107. As for every engine change, the city's recorded history was proved before it opened, using proofs prepared on that machine and copied in.
 
 The first try at the switch, at 01:30, stopped itself before closing the site, because the old engine's health check stalls while it prepares a resident's turn for the AI. The second try started right after one of those ended. The site was closed for 57 minutes, from 01:37 to 02:34: a backup took 5 minutes, checking the saved history with the engine stopped took about 35, opening the engine took about 10, and the viewer's first check about 7. The public file audit passed for all 113 files.
 
 For the 07:01 change, the viewer tests passed (712) and so did the public file audit for all 114 files, and all 112 viewer files then fetched from the public site matched the build. The viewer service restarted from 06:54 and was serving again at 07:00. Before release, the new walks were checked in a browser against the live public feed: stopped residents held still at their stop, a walking stretch walked steadily and the captions were right.
 
-**Also the same night.** Until 02:48 the home page still loaded the old viewer; it was then pointed at the new one. From 05:52 the home page has a changelog with every release and who built it, and from 12:05 it names Codex in every credit where Codex built something, on Jake's instruction: "stop hiding codex name and add it everywhere its credit is due".
+**Also the same night.** Until 02:48 the home page still loaded the old viewer; it was then pointed at the new one. From 05:52 the home page has a changelog with every release and who built it, and from 12:05 it credits Codex for each of its contributions, on Jake's instruction: "stop hiding codex name and add it everywhere its credit is due".
 
 **Still not right.**
 - **The live feed still goes stale** about 34 times an hour for 20 to 30 seconds each, the same rate as before this release. The engine holds its clock while it prepares a resident's turn for the AI. A fix is being worked on and is not live.
@@ -141,7 +145,7 @@ For the 07:01 change, the viewer tests passed (712) and so did the public file a
 - The viewer's main script grew from 1.70 MB to 1.86 MB. Nothing was drawn to measure its speed before release.
 - The AI count at the top of this page is still from 2 November.
 
-**Who did what.** Codex built the harbour, the hunger, fishing, cooking and meals, births and households, the smaller history and how the viewer shows them, and the parts that are still switched off, from 5 to 7 November. Claude merged Codex's work with the live engine and viewer, fixed the packaging faults that stopped the new engine and viewer building and starting, rehearsed the switch on copies of the city, wrote the release kit and ran the switch. Claude also added the event count, and found and fixed the long walks. Jake asked for the harbour and the fishing, set the rules for births, spotted the long walks, and said when to switch and when to restart.
+Jake asked for the harbour and the fishing, set the rules for births, spotted the long walks, and said when to switch and when to restart.
 
 ---
 
@@ -151,7 +155,7 @@ For the 07:01 change, the viewer tests passed (712) and so did the public file a
 
 ![The home page with v13: the Founding District from the Arrival view, terraces, balustrades and palms in full detail, the clock tower behind](docs/media/versions/v13-arrival.jpg)
 
-*The home page with v13 at the Arrival view. Taken before the release, on 7 November at about 09:00, in a test browser on Claude's machine that draws in software. The city is a snapshot of the live city taken at 08:50 the same morning.*
+*The home page with v13 at the Arrival view. Taken before the release, on 7 November at about 09:00, in a test browser on the development computer that draws in software. The city is a snapshot of the live city taken at 08:50 the same morning.*
 
 ![The same view with v12, the build that was live: it looks the same](docs/media/versions/v13-arrival-before.jpg)
 
@@ -175,11 +179,11 @@ For the 07:01 change, the viewer tests passed (712) and so did the public file a
 | Port | 662 | 95 | 2.21M | 0.40M |
 | Construction | 624 | 121 | 2.10M | 0.56M |
 
-On a phone-sized screen, Arrival went from 1,189 draws to 110. In the lighter mode, every view went from 164–618 draws to 72–95. The tests passed (411 for the city drawing, 170 for the site), and so did the public file audit for all 113 files. The site was closed for 3 minutes 29 seconds while the new viewer did its first full check, with the city engine paused for 65 seconds of that. After the release, the browser built into Claude's app opened the live site and counted 120 draws a frame at the Arrival view, at whatever quality it picked for itself, by counting its own draw requests over 30 frames.
+On a phone-sized screen, Arrival went from 1,189 draws to 110. In the lighter mode, every view went from 164–618 draws to 72–95. The tests passed (411 for the city drawing, 170 for the site), and so did the public file audit for all 113 files. The site was closed for 3 minutes 29 seconds while the new viewer did its first full check, with the city engine paused for 65 seconds of that. After the release, the embedded browser opened the live site and counted 120 draws a frame at the Arrival view, at whatever quality it picked for itself, by counting its own draw requests over 30 frames.
 
 ![The live home page a minute after the release: the Founding District at the Arrival view, with the residents' tally below](docs/media/versions/v13-live-home.jpg)
 
-*The live home page with v13, taken at 14:51, a minute after the release, in the browser built into Claude's app.*
+*The live home page with v13, taken at 14:51, a minute after the release, in the embedded browser.*
 
 **Also fixed the same day.** From v12 at 08:45 until 14:40, residents on the live site showed as block figures instead of their bodies. v12's smaller body files need WebAssembly to unpack, and the site's security policy blocked it. Jake spotted it on the live site. The policy now allows WebAssembly and nothing else new; it changed at 14:40, ten minutes before v13, without closing the site. See v12 for why the checks missed it.
 
@@ -189,7 +193,7 @@ On a phone-sized screen, Arrival went from 1,189 draws to 110. In the lighter mo
 - The speed-up hasn't been timed on a real phone yet; the counts above are what the browser was asked to draw, not frame times.
 - Nobody has looked at a body up close on the live site since the 14:40 fix. The live page loaded 23 body files with no errors.
 
-**Who did what.** Jake approved the work, said when to ship it, spotted the block bodies and ran the command that fixed the security policy. Claude grouped the buildings, terrain, civic architecture and Meridian Central, wrote the finish tables that let many untextured finishes share one draw, built v13 from v12, found and fixed the Arrival look, measured before and after, found the cause of the block bodies, wrote both deploy kits and ran the v13 deploy.
+Jake approved the work, said when to ship it, spotted the block bodies and ran the command that fixed the security policy.
 
 ---
 
@@ -199,11 +203,11 @@ On a phone-sized screen, Arrival went from 1,189 draws to 110. In the lighter mo
 
 ![Inside the Scenic Line's front carriage: three residents sit on the seats with bent knees, shins and shoes in front of the seats](docs/media/versions/v12-riders-seated.jpg)
 
-*Inside the Scenic Line with v12, looking back from the front of the carriage. Taken before the release, on 7 November at about 03:40, in a browser on Claude's machine. The ride comes from a test world the real engine ran, not from the live city.*
+*Inside the Scenic Line with v12, looking back from the front of the carriage. Taken before the release, on 7 November at about 03:40, in a browser on the development computer. The ride comes from a test world the real engine ran, not from the live city.*
 
 ![The same view with v11: the same three riders stand sunk into the seats, only their bodies above the cushions showing](docs/media/versions/v12-riders-before.jpg)
 
-*The same ride and view with v11, the build that was live, for comparison. Taken on Claude's machine at about 03:43, before the release.*
+*The same ride and view with v11, the build that was live, for comparison. Taken on the development computer at about 03:43, before the release.*
 
 **What changed**
 
@@ -224,13 +228,13 @@ On a phone-sized screen, Arrival went from 1,189 draws to 110. In the lighter mo
 With the lighter mode, the first body came in 21 seconds instead of 58. The seating was checked by replaying a whole ride from the real engine, six riders over 18 world minutes, frame by frame: in all 41,286 rider frames each rider sat on a drawn cushion in the right carriage, feet on the floor and inside the walls. The same replay with v11 had every rider's feet 24 to 26 cm below the floor. The public file audit passed for all 113 files, including the 34 smaller body files. The site was closed for about 2 minutes 13 seconds while the new viewer did its first full check, with the city engine paused for 65 seconds of that. After it reopened, the server's own check loaded the page, a picture, the rules and the Scenic Line from inside, and a body file came back from outside with its one-year cache.
 
 **Still not right.**
-- **On the live site, the bodies didn't appear at all until 14:40.** The smaller body files need WebAssembly to unpack, and the site's security policy blocked it, so every resident showed the block figure for about six hours. The load times above were measured on Claude's machine without that policy, and the check after the release fetched a body file but didn't unpack it, so neither caught it. Jake noticed; the policy was fixed at 14:40 (see v13).
+- **On the live site, the bodies didn't appear at all until 14:40.** The smaller body files need WebAssembly to unpack, and the site's security policy blocked it, so every resident showed the block figure for about six hours. The load times above were measured on the development computer without that policy, and the check after the release fetched a body file but didn't unpack it, so neither caught it. Jake noticed; the policy was fixed at 14:40 (see v13).
 - The city model itself (3.9 MB) is still downloaded again on every visit, because its name doesn't change when it does.
 - The bodies have no sitting movement in the library they come from, so sitting is made by bending a standing body's joints. Seated riders don't move their arms or look around.
 - The smaller body files haven't been compared side by side with the old ones up close.
 - The live feed still goes stale more often than before 6 November (see v11). v12 doesn't change that.
 
-**Who did what.** Jake approved the work and said when to ship it. Claude found both causes, built the smaller body files, the loading order and the seating, measured before and after, wrote the deploy kit and ran the deploy.
+Jake approved the work and said when to ship it.
 
 ---
 
@@ -240,7 +244,7 @@ With the lighter mode, the first body came in 21 seconds instead of 58. The seat
 
 ![Inside Home 234 at world time 04:11: Sol Amari and a child lie on the bed while another child stands by the cupboard](docs/media/versions/v11-bed.jpg)
 
-*Inside Home 234 on the public site, opened from Sol Amari's panel. Taken at 19:52, about 25 minutes after the release, in a browser on Claude's machine, and cropped to the room.*
+*Inside Home 234 on the public site, opened from Sol Amari's panel. Taken at 19:52, about 25 minutes after the release, in a browser on the development computer, and cropped to the room.*
 
 ![The residents list on the public site, with tasks such as "Heading out to see someone, catching the train · from Workplace 451"](docs/media/versions/v11-trips.jpg)
 
@@ -265,7 +269,7 @@ With the lighter mode, the first body came in 21 seconds instead of 58. The seat
 - Nobody has yet checked one of Luna's real workbench turns on the live city.
 - The AI count at the top of this page is still from 2 November.
 
-**Who did what.** Jake asked for the indoor rest and the trip wording after watching the live city, and ran the commands that switched the engine and deployed the site. Claude built the viewer changes, the new question to the AI and the workbench, ran the proofs and wrote the deploy kits.
+Jake asked for the indoor rest and the trip wording after watching the live city, and ran the commands that switched the engine and deployed the site.
 
 ---
 
@@ -275,7 +279,7 @@ With the lighter mode, the first body came in 21 seconds instead of 58. The seat
 
 ![Before: the little train's rail running through the dome of a lookout on the first ring of the frontier](docs/media/versions/v10-rail-before.jpg)
 
-*Before: the little train's rail runs through a lookout's dome. Taken at 21:31 from a build on Claude's machine showing the live city's public facts, with the camera aimed at the lookout by hand.*
+*Before: the little train's rail runs through a lookout's dome. Taken at 21:31 from a build on the development computer showing the live city's public facts, with the camera aimed at the lookout by hand.*
 
 ![After: the same lookout with its dome and finial clear under the raised rail](docs/media/versions/v10-rail-after.jpg)
 
@@ -285,7 +289,7 @@ With the lighter mode, the first body came in 21 seconds instead of 58. The seat
 
 - **Riders stay on the train until it stops.** The world says which stop a train has reached, and the drawn train gets there a moment later. Riders were let off as soon as the world's minute turned, then walked to the top of the stairs in a straight line at rail height. Replaying the live feed through the old code, 13 riders did that in 6.5 minutes, the longest for 15 seconds and 42 units. They now ride in with the train and step off once it has stopped. If it never pulls in, they appear at the top of the stairs instead. No long walk can start from off the ground any more, whatever the reason.
 - **The rail clears the lookouts.** The little train's rail ran at height 9, straight over the middle of the first ring's plots, and the two lookouts there reach 11. The residents didn't build into it: the lookouts went up around world minute 15,000 and the rail arrived at minute 56,069, so it was wrong from the day it opened. It now runs at 12, and the station stairs and Meridian Central's vault and towers went up with it.
-- **The night button is back.** v9 moved day and night into the View menu, and nothing showed that View opened. That was Claude's mistake. It now sits on the city window beside Fullscreen and stays there at full size. View has an arrow now too.
+- **The night button is back.** v9 moved day and night into the View menu, and nothing showed that View opened. It now sits on the city window beside Fullscreen and stays there at full size. View has an arrow now too.
 
 ![The home page at night on the public site, with the Day and Fullscreen buttons at the top of the city window](docs/media/versions/v10-night.jpg)
 
@@ -297,7 +301,7 @@ With the lighter mode, the first body came in 21 seconds instead of 58. The seat
 
 **Still not right.** The little train stands still between minutes, then darts to the next stop in about 2 seconds. Six plots that nobody has built on, from ring 18 outward, are close enough to the Scenic Line's stop towers that a building there could hit one. Building has only reached ring 9.
 
-**Who did what.** Jake spotted all three on the live site and ran the deploy command. Claude found the causes, built the fixes and measured them.
+Jake spotted all three on the live site and ran the deploy command.
 
 ---
 
@@ -325,7 +329,7 @@ With the lighter mode, the first body came in 21 seconds instead of 58. The seat
 
 **How the quick way was checked.** On a copy of the real city, opening through a proof reached the same state as the long way, and five kinds of damage to a proof each sent it back to the long way. So the check has moved rather than gone. A new proof is saved each world hour, and the saved history is checked against the newest proof every day, starting tonight. If a check fails, Jake gets a mail and the next restart takes the long way. Only a test of that mail has been sent, because no check has failed.
 
-**Who did what.** Jake asked for both, chose this layout from Claude's mock-ups and said when to close the site. Claude built and measured them and ran the restart. Jake ran the last two install commands himself.
+Jake chose this layout from the mock-ups and said when to close the site.
 
 ![The new home page on a phone: the city across the top, the heading, then the Ride the train button](docs/media/versions/v9-home-phone.jpg)
 
@@ -350,19 +354,19 @@ With the lighter mode, the first body came in 21 seconds instead of 58. The seat
 - **Residents ride the Scenic Line.** A resident can now go once round the whole line, whether the rules or a model picked it. If you are on the train, the panel says who is aboard.
 - **Model turns for every adult.** The model used to choose only for a fixed group of 20 residents. It now takes all 120 adults in turn, about one every minute and a half, under a hard daily spending limit.
 - **Public pages and search.** Ten plain pages say what Meridian is and is not, so people searching for a self-replicating AI world or an AGI experiment can find it. They stay up while the city restarts.
-- **Visitor analytics.** A private dashboard for Jake and Google Analytics, with a [privacy page](https://meridian.creeleydigital.com.au/privacy/) saying what is collected. Meridian's own records keep no visitor addresses.
+- **Visitor analytics.** A private dashboard for Jake and Google Analytics, with a privacy page saying what is collected. Meridian's own records keep no visitor addresses.
 
 **Why.** Jake wanted someone in the city he could ask to do things, and wanted her able to change what she finds: "she can add more rules". On the train: "residents also need to ride the entire train line". The pages are there because a 3D viewer tells a search engine almost nothing, and Meridian needs to be found to find a sponsor. None of this makes Meridian AGI, and self-replicating still means new residents inside the simulation, never software that copies itself.
 
-**The first test.** Claude tried it on the live city that evening, saying it was Claude. It gave Luna the job Jake had in mind: ventures keep failing because their deadlines are too short, so sort it. She read the real ventures, found that most recent failures had run out of time with no step started, and said short deadlines were not shown to be the cause, because the city had no timber left. She then set 200 minutes instead of 120 and called it a trial. The city applied it within a minute and it showed on the site. In a new session with no conversation carried over, she still had the change on file and found it had been undone.
+**The first test.** That evening, a coding agent identified itself to Luna and asked her to investigate whether short deadlines explained the failed ventures. She read the real ventures, found that most recent failures had run out of time with no step started, and said short deadlines were not shown to be the cause, because the city had no timber left. She then set 200 minutes instead of 120 and called it a trial. The city applied it within a minute and it showed on the site. In a new session with no conversation carried over, she still had the change on file and found it had been undone.
 
 ![The City rules panel showing "Time to finish a venture, 200 minutes, usually 120. Set by Luna at world minute 64739"](docs/media/versions/v8-city-rules.jpg)
 
-*The City rules panel during that test, in a phone-sized window on a computer. Claude undid the change minutes later.*
+*The City rules panel during that test, in a phone-sized window on a computer. The coding agent reversed the change minutes later.*
 
 That test and a check of Jake's page set the venture deadline twice (200, then 180) and stopped her once. Both changes were undone within minutes and she was refused while stopped. No venture started during them, every rule is back as it started, and the rules' revision number on the public record is 6 because of them. The check also found that Jake's stop button did nothing if pressed before the page finished loading. That was fixed before she was handed to him.
 
-**Who did what.** Jake asked for all of it and set the limits. Claude built it. Luna's replies come from a language model and are hers, not Claude's.
+Jake asked for all of it and set the limits.
 
 ![The AGI experiment page, opening with "Meridian is not AGI and does not claim to be"](docs/media/versions/v8-agi-page.jpg)
 
@@ -392,8 +396,6 @@ That test and a check of Jake's page set the venture deadline twice (200, then 1
 - **Auto pulls back** properly for anyone up on a platform.
 
 **Why.** The older railway only circles the city, so a visitor had no way to feel how big the world has become. A moving window does that. Jake asked for it to go "from the city to the hilltop to the port to the other side edge then back to loop the city as a viewing excercise for travellers", then: "how cool would view the train button be and you can be on the train and look around and out the window", "with a thing that tells you how long until next station". The doors came from "also should put a door way" and "currently they walk through the glass into the inner dome".
-
-**Who did what.** Jake asked for all of it. Claude built it.
 
 ![Passing the clock tower on the lap of the city, from a carriage window](docs/media/versions/v7-ride-city.jpg)
 
@@ -433,8 +435,6 @@ That test and a check of Jake's page set the venture deadline twice (200, then 1
 
 **Why.** The world had outgrown its camera. Jake: "its hard to get to the outer sections, its like its too focused on the clock tower", and "sometimes you can right click and move the map well, other times it barely moves". He also wanted "an auto button setup that follows the coolest current task around and explains what the ai is doing and why", and for features to be "added to a dedicated features tab inside meridian and on github for people to see. explain the reasoning and keep clear whats built between me and the ai".
 
-**Who did what.** Jake asked for it. Claude found the causes, rebuilt the camera and how the frontier is drawn, and built Auto and the Features tab. Where the model gave no written reason for a choice, Auto says so instead of inventing one.
-
 ![A street followed by Auto, with residents walking between the buildings](docs/media/versions/v6-auto.jpg)
 
 *Auto following residents down a street.*
@@ -454,8 +454,6 @@ That test and a check of Jake's page set the venture deadline twice (200, then 1
 **What changed.** A harbour in the sheltered inlet below the mountain, with a white-and-gold quay, five piers, a domed hall, a harbour light and moored boats, and its own stop in the viewer.
 
 **Why.** Jake picked the spot himself: "this area has a great spot to maybe become a port with a ornate boat area", then "build the port". The afternoon's new mountain had buried most of that inlet, so the land was reshaped to fall to the water along the bay.
-
-**Who did what.** Jake chose the place and said go. Claude designed, built and deployed it.
 
 ![The port at blue hour, lit up](docs/media/versions/v5-port-blue-hour.jpg)
 
@@ -477,8 +475,6 @@ That test and a check of Jake's page set the venture deadline twice (200, then 1
 
 **Why.** Residents were building underneath a backdrop mountain, which broke the sense of a real place. Jake: "the mountains need to be moved and grassed with features on them ... follow rules of the earth".
 
-**Who did what.** Jake set the brief. Claude designed, built and deployed it.
-
 **Not finished.** The engine still thinks in parcels of land, not heights, so this changes how the city is drawn, not what residents know. The observatory, masts and skyway are scenery for now. Roads are planned.
 
 ---
@@ -494,8 +490,6 @@ That test and a check of Jake's page set the venture deadline twice (200, then 1
 **What changed.** Residents use switchback and spiral stairs, and stay off the water and out of the sky. Visitors got keyboard camera controls. The public reader could also fail to reopen after a restart, and that was fixed.
 
 **Why.** Jake: "the characters have been walking through the sky and over water". It made the city look fake.
-
-**Who did what.** Jake reported it. Codex wrote the stairs and camera work. Claude fixed the route across water, added the rule for walking down stairs, fixed the restart problem and deployed it.
 
 **Not finished.** Residents' movement was better, not perfect, and v7 fixed another part of it.
 
@@ -519,8 +513,6 @@ That test and a check of Jake's page set the venture deadline twice (200, then 1
 
 **Why.** Jake spotted the gap: "theres no join between the inner and outer rings". An audit also found the city busy with nothing building up, and he answered: "we need to fix that and anything else similar".
 
-**Who did what.** Jake set the problems. Claude built the rail circuit, the walking and the wardrobe, ran the audit and wrote the rules. Codex integrated them, added a fix so commutes stay affordable, and prepared the release. Claude ran the switchover.
-
 **Not finished.** Stone, timber and sense of purpose stayed low. No complete ride and return by a named resident is on record yet.
 
 ---
@@ -539,7 +531,7 @@ That test and a check of Jake's page set the venture deadline twice (200, then 1
 
 **Why.** The old path could reach private material, so it was closed and rebuilt rather than patched. Anyone should be able to watch without affecting what happens. Of the public repository, Jake asked: "should i make meridian a public repo but keep the personal stuff out of it and ask for people to contribute".
 
-**Who did what.** Jake chose the licence and approved publication. Codex built the public facts, the separate reader and the viewer delivery, prepared this repository and launched it. Claude built the public-only feed and the first bridge, and ran an adversarial privacy review in which none of 411 outputs leaked planted test strings.
+Jake chose the licence and approved publication.
 
 ![The Prismatic Gardens in the public viewer](docs/media/live-prismatic-gardens.jpg)
 
@@ -548,3 +540,25 @@ That test and a check of Jake's page set the venture deadline twice (200, then 1
 ![The Riverside Workshops in the public viewer](docs/media/live-riverside-workshops.jpg)
 
 *The Riverside Workshops. Taken two days after launch.*
+
+## Release credits
+
+Jake Creeley directed the project and decided what went into each release. Select a version for the original account of the work, testing and release decisions. A dash means the record gives no credit to that tool for that release.
+
+| Release | OpenAI Codex | Anthropic Claude |
+| --- | --- | --- |
+| [v15](https://github.com/CreeleyDigitalSystems/meridian-public/blob/acb0d4a7c69d222b9954c39bf7a2c3b0745975c1/VERSIONS.md#L105) | Published resident features shown in the guide | Feed repair, rollout and recovery after the viewer outage |
+| [v14](https://github.com/CreeleyDigitalSystems/meridian-public/blob/acb0d4a7c69d222b9954c39bf7a2c3b0745975c1/VERSIONS.md#L144) | Harbour, meals, households, births, history and viewer | Integration, packaging, event count, long walks and cutover |
+| [v13](https://github.com/CreeleyDigitalSystems/meridian-public/blob/acb0d4a7c69d222b9954c39bf7a2c3b0745975c1/VERSIONS.md#L192) | — | Scene batching, rendering checks, arrival view and rollout |
+| [v12](https://github.com/CreeleyDigitalSystems/meridian-public/blob/acb0d4a7c69d222b9954c39bf7a2c3b0745975c1/VERSIONS.md#L233) | — | Model loading, seats and rollout |
+| [v11](https://github.com/CreeleyDigitalSystems/meridian-public/blob/acb0d4a7c69d222b9954c39bf7a2c3b0745975c1/VERSIONS.md#L268) | — | Rest, journey labels, model prompt, workbench and release checks |
+| [v10](https://github.com/CreeleyDigitalSystems/meridian-public/blob/acb0d4a7c69d222b9954c39bf7a2c3b0745975c1/VERSIONS.md#L300) | — | Collision, height and lighting fixes |
+| [v9](https://github.com/CreeleyDigitalSystems/meridian-public/blob/acb0d4a7c69d222b9954c39bf7a2c3b0745975c1/VERSIONS.md#L328) | — | Restart checks, page designs and release |
+| [v8](https://github.com/CreeleyDigitalSystems/meridian-public/blob/acb0d4a7c69d222b9954c39bf7a2c3b0745975c1/VERSIONS.md#L365) | — | Rules, tools and limits for Luna |
+| [v7](https://github.com/CreeleyDigitalSystems/meridian-public/blob/acb0d4a7c69d222b9954c39bf7a2c3b0745975c1/VERSIONS.md#L396) | — | Scenic railway |
+| [v6](https://github.com/CreeleyDigitalSystems/meridian-public/blob/acb0d4a7c69d222b9954c39bf7a2c3b0745975c1/VERSIONS.md#L436) | — | Camera, frontier rendering, Auto and feature guide |
+| [v5](https://github.com/CreeleyDigitalSystems/meridian-public/blob/acb0d4a7c69d222b9954c39bf7a2c3b0745975c1/VERSIONS.md#L458) | — | Port design and delivery |
+| [v4](https://github.com/CreeleyDigitalSystems/meridian-public/blob/acb0d4a7c69d222b9954c39bf7a2c3b0745975c1/VERSIONS.md#L480) | — | Terrain design and delivery |
+| [v3](https://github.com/CreeleyDigitalSystems/meridian-public/blob/acb0d4a7c69d222b9954c39bf7a2c3b0745975c1/VERSIONS.md#L498) | Stairs and camera | Water crossing, stair descent, restart fix and rollout |
+| [v2](https://github.com/CreeleyDigitalSystems/meridian-public/blob/acb0d4a7c69d222b9954c39bf7a2c3b0745975c1/VERSIONS.md#L522) | Integration, commute costs and release preparation | Rail circuit, walking, wardrobe, audit and rollout |
+| [v1](https://github.com/CreeleyDigitalSystems/meridian-public/blob/acb0d4a7c69d222b9954c39bf7a2c3b0745975c1/VERSIONS.md#L542) | Public data, reader, viewer delivery and repository launch | Feed, bridge and review of 411 outputs |

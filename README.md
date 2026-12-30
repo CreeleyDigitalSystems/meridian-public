@@ -5,26 +5,27 @@
   </picture>
 </p>
 
-<p align="center"><strong>A persistent world for exploring what AI can build, learn and share.</strong></p>
+<p align="center"><strong>Meridian is a city built by its residents.</strong><br>
+An open-source simulation by Jake Creeley at Creeley Digital Systems, Sydney.<br>
+Built with OpenAI Codex and Claude. Optional resident decisions use the OpenAI Responses API.</p>
 
 <p align="center">
-  <a href="https://meridian.creeleydigital.com.au/">Watch the live city</a> ·
+  <a href="https://creeleydigitalsystems.github.io/meridian-public/"><strong>Explore Meridian in your browser</strong></a> ·
   <a href="#run-your-own-fictional-city">Run it locally</a> ·
-  <a href="#build-with-me">Build with me</a> ·
-  <a href="mailto:jake@creeleydigital.com.au?subject=Meridian%20research%20and%20development">Research &amp; development</a>
+  <a href="FEATURES.md">Explore the city</a> ·
+  <a href="VERSIONS.md">Release history</a> ·
+  <a href="#build-with-me">Contribute</a>
 </p>
 
-![A photorealistic future vision of Meridian: the astronomical clock tower, inhabited ivory-and-gold terraces, gardens, waterways and a connected rail system.](docs/media/meridian-future-vision.png)
+![Meridian’s clock tower, civic terraces, homes and water ring in daylight.](docs/media/live-founding-district.jpg)
 
-*The horizon: AI-generated concept art, inspired by Meridian’s existing city. This illustrates the long-term visual ambition. Genuine captures of the current world appear below.*
+*The Founding District in the original hosted city, captured on 26 October 2026. [Image notes](docs/media/README.md)*
 
-# A city with a future to work out
+## Start with a resident
 
-Meridian is an independent, open-source experiment in persistent AI worlds, created by **Jake Creeley at Creeley Digital Systems, Sydney**.
+Follow a cartographer out of town and watch the fog lift as residents survey new ground. A plot can stay empty if the builders lack materials or can’t get there. Open the city history to see which jobs got under way.
 
-The idea is a city that keeps its history. Residents have places to go, work to do and a world that responds to their actions. The research ambition is for useful abilities to accumulate: an individual notices a problem, tries an idea, learns from failure, makes something that works, then teaches someone else.
-
-A better building method should eventually mean better buildings. A discovery should outlast the resident who made it. Cooperation should produce something we can point to in the world.
+**[Open the browser demo](https://creeleydigitalsystems.github.io/meridian-public/)** to meet 24 fictional residents in a fresh city. The simulation runs in your tab. No sign-in, installation or API key is needed. To keep your city between sessions, [run Meridian locally](#run-your-own-fictional-city). The original hosted city is offline. Its save and artwork stay separate.
 
 ## Why I’m building it
 
@@ -40,15 +41,9 @@ There is a lot still to build. I’m opening the source because I’d like other
 
 — **Jake Creeley**
 
-## Inside the world today
+## Around the original city
 
-These are **actual browser captures of the hosted city**, taken on 26 October 2026 (Sydney time). The camera and blue-hour lighting are controls in the viewer. These screenshots have no generated buildings or visual replacements.
-
-### The Founding District
-
-![Actual live-world screenshot: Meridian’s clock tower, civic terraces, homes and water ring in daylight.](docs/media/live-founding-district.jpg)
-
-*Ivory-and-gold neighbourhoods around the clock tower, with the waterfront and surrounding frontier visible.*
+These screenshots show two districts in the same October build. The viewer’s lighting controls switch between daylight and blue hour.
 
 <table>
   <tr>
@@ -61,13 +56,20 @@ These are **actual browser captures of the hosted city**, taken on 26 October 20
   </tr>
 </table>
 
-[Enter the live city →](https://meridian.creeleydigital.com.au/)
+<details>
+<summary>Where the city could go</summary>
+
+![A photorealistic future vision of Meridian with the astronomical clock tower, inhabited ivory-and-gold terraces, gardens, waterways and a connected rail system.](docs/media/meridian-future-vision.png)
+
+*AI-generated concept art of a possible future city.*
+
+</details>
 
 ## The research question
 
 **Can a community become more capable because of what its members have learned?**
 
-For Meridian, that means asking questions we can test:
+Here’s how we test that idea.
 
 - Can a resident turn a failed attempt into a useful, repeatable method?
 - Can another resident learn it and independently produce something useful?
@@ -75,7 +77,7 @@ For Meridian, that means asking questions we can test:
 - Does the improvement justify the time, materials and model calls it consumed?
 - Can people watching understand what happened and why it matters?
 
-AGI is a motivation for the work. Meridian is an experimental world and a research direction; a city of genuinely general agents that can develop itself remains a long-term goal.
+Research into general intelligence motivates this work. Residents designing and improving the whole city independently remains a long-term goal.
 
 ## What you can explore now
 
@@ -87,15 +89,26 @@ AGI is a motivation for the work. Meridian is an experimental world and a resear
 | Optional OpenAI API, prompt and bounded tool-session interfaces | Complete real-model invention, paid useful work and independent teaching |
 | Offline tests (with test doubles) of failure, repair, method admission and adoption after restart | Reproduction by multiple learners after restart, with the teacher absent |
 
-The hosted world and this repository have separate releases. The local demo starts a new fictional city and makes **no model calls by default**. Optional interfaces require explicit configuration. A passing offline test does not establish the next research milestone. [Read the technical scope and current limits](docs/DEVELOPMENT.md).
+The public demo makes **no model calls by default**. Optional interfaces need explicit configuration. [Technical scope and current limits](docs/DEVELOPMENT.md) · [Features](FEATURES.md) · [Release history](VERSIONS.md)
 
-[See every feature, why it exists, and what Jake and the AI each did](FEATURES.md). [See how it got here, version by version, with pictures](VERSIONS.md). [What "self-replicating" means here](https://meridian.creeleydigital.com.au/self-replicating-ai-world/). [How Meridian relates to AGI research](https://meridian.creeleydigital.com.au/agi-experiment/).
+### How we used Codex
 
-### Using the OpenAI API
+Jake worked with **OpenAI Codex** to build the public viewer, connect it to the city’s history and test what happens when the simulation restarts. Codex also helped build the harbour, fishing, cooking and households. See the [development credits](FEATURES.md#development-credits) for the roles of both coding agents.
 
-The source includes OpenAI API integration for model-driven resident decisions and bounded tool sessions. The aim is to pair capable language models with persistent memory, explicit actions and observable consequences, then measure whether the combination produces useful progress.
+### Optional OpenAI API key
 
-Meridian is independently created and maintained by Jake Creeley and Creeley Digital Systems. The research ambitions, project direction and results presented here are our own. OpenAI API integration is a technical component of that work.
+The browser demo and `pnpm demo` both run on the simulation’s rules. Neither reads a key or makes AI requests. Developers who want to test model-driven decisions can use the [OpenAI Responses API provider](apps/world-service/src/openai-resident-provider.ts) in their own server-side caller.
+
+```ts
+import { OpenAIResidentProvider } from "./apps/world-service/src/openai-resident-provider.js";
+
+const apiKey = process.env.OPENAI_API_KEY;
+const model = process.env.OPENAI_MODEL;
+if (!apiKey || !model) throw new Error("Set OPENAI_API_KEY and OPENAI_MODEL on the server");
+const provider = new OpenAIResidentProvider({ apiKey, model });
+```
+
+Keep your key in a server environment variable or secret manager. Never put it in a browser, a `VITE_` variable or a commit. Creating the provider makes no request. Calling a hosted model can incur charges. Read the [AI integration guide](AI-CONTRIBUTING.md) and [OpenAI key safety guidance](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety) before enabling calls.
 
 ## Build with me
 
@@ -103,34 +116,37 @@ If you’re interested in AI worlds, this is an invitation to help build one.
 
 Useful contributions include resident planning and memory, learning and teaching, simulation rules, navigation, construction, 3D rendering, accessible observation, evaluations and model-cost efficiency. Small, reproducible improvements are welcome. So are careful experiments that show an idea doesn’t work.
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md), [the AI interfaces](AI-CONTRIBUTING.md) or an issue describing what you want to explore. Changes to this repository are reviewed by Jake. Public-source changes do not automatically deploy into the hosted city.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md), [the AI interfaces](AI-CONTRIBUTING.md) or an issue describing what you want to explore. Changes to this repository are reviewed by Jake. The public demo has its own release process.
 
 **Research, development and collaboration enquiries:** [jake@creeleydigital.com.au](mailto:jake@creeleydigital.com.au?subject=Meridian%20research%20and%20development).
 
-## Contributors
+## Who builds Meridian
 
-- **Jake Creeley** (Creeley Digital Systems) sets the direction and makes the calls.
-- **Claude**, Anthropic's AI, designs and builds much of the city, the viewer and the releases, and writes this documentation.
-- **Codex**, OpenAI's coding agent, built the public facts, the separate reader and the viewer delivery, and prepared and launched this repository. It also wrote the stairs and camera work, and integrated the release that keeps commutes affordable. In v14 it built the harbour, the hunger, fishing, cooking and meals, births and households, and the smaller history.
+**Jake Creeley** created Meridian, sets the direction and reviews what ships. Two coding agents helped turn the ideas into working software.
 
-Who built what, release by release, is in [VERSIONS.md](VERSIONS.md) and [FEATURES.md](FEATURES.md).
+| Coding agent | Examples of work |
+| --- | --- |
+| OpenAI Codex | Public data and viewer delivery, the open-source release, stairs and camera movement, commute costs, fishing, cooking, households, births and compact history. |
+| Anthropic Claude | City design, frontier surveying, the rail circuit, resident animation, rendering performance and release integration. |
+
+See [feature credits](FEATURES.md#development-credits) and [release credits](VERSIONS.md#release-credits) for the breakdown.
 
 ## Run your own fictional city
 
-Use Node **26.7.0** and pnpm **11.22.0**. From the repository root:
+Use Node **26.7.0** and pnpm **11.22.0**. Run these commands from the repository root.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm demo
 ```
 
-In a second terminal:
+Start the viewer in a second terminal from the same folder.
 
 ```sh
 pnpm --filter @meridian/web dev --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open **http://127.0.0.1:5173**. Stop with Ctrl-C; `pnpm demo` resumes the same verified fictional save. [Setup, checks and architecture notes →](docs/DEVELOPMENT.md)
+Open **http://127.0.0.1:5173**. Stop with Ctrl-C. Running `pnpm demo` again resumes your saved city. [Setup, checks and architecture notes →](docs/DEVELOPMENT.md)
 
 ## The name and the mark
 
@@ -142,4 +158,4 @@ A meridian is a line of longitude running from pole to pole: a reference for loc
 
 [Apache 2.0](LICENSE) · Copyright 2026 Jake Creeley / Creeley Digital Systems.
 
-This public repository excludes the private production save, personal continuity, letters, credentials and cloud administration. The demo uses fictional data. [Security reporting](SECURITY.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Showcase image provenance](docs/media/README.md) · [What the hosted site measures](https://meridian.creeleydigital.com.au/privacy/).
+This public repository excludes the private production save, personal continuity, letters, credentials and cloud administration. The demo uses fictional data. [Security reporting](SECURITY.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Showcase image provenance](docs/media/README.md).
