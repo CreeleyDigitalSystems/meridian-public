@@ -243,8 +243,8 @@
     },
     {
       "path": "apps/web/vite.config.ts",
-      "bytes": 3896,
-      "sha256": "406586ad80c845623e73309dac3772a116b960c9e643f336dd4efaab769c1eec",
+      "bytes": 4289,
+      "sha256": "a64b1b84f1b957a949997f5d589838ff2ea4ac81ec9769194034471345c07a55",
       "sourceSha256": "ffd82911142e7db082737d8aa01bd7e29252bf9a4a35744a80c18e38fe7220de",
       "action": "replace"
     },
@@ -1449,8 +1449,8 @@
       "path": "scripts/check-pages.mjs",
       "sourceSha256": null,
       "action": "authored",
-      "bytes": 2286,
-      "sha256": "c024f3a9068061a021ff88ea18ac3e29adbeee0535a02ec8eaf0e21d46fcef5e"
+      "bytes": 2401,
+      "sha256": "9158dfebfe1a1f581ad561f96830ae40f33e90abf1fe95d0c171d4cc525dfaeb"
     },
     {
       "path": "scripts/containment/workbench-runner.mjs",

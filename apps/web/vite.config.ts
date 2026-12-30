@@ -59,7 +59,11 @@ export default defineConfig(({ mode }) => ({
       if (mode !== "pages") return html;
       const policy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; " +
         "img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'";
+      const icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' +
+        '<circle cx="16" cy="16" r="15" fill="#182531" stroke="#e4be7f" stroke-width="2"/>' +
+        '<path d="M8 23V9l8 11 8-11v14" fill="none" stroke="#fff2cf" stroke-width="2.5"/></svg>';
       return html.replace("<head>", '<head><meta http-equiv="Content-Security-Policy" content="' + policy + '">')
+        .replace("</title>", '</title><link rel="icon" href="data:image/svg+xml,' + encodeURIComponent(icon) + '">')
         .replace("Meridian — fictional local city", "Meridian — A city built by its residents")
         .replace("</head>", '<meta name="description" content="Explore a city of 24 residents. Follow Luna, ride the rail and watch the frontier grow in your browser."></head>')
         .replace('<div id="root"></div>', '<div id="root"><main class="city-start"><h1>Meridian</h1>' +
