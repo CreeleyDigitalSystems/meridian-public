@@ -95,7 +95,7 @@ export async function auditPublicArtifact(directory, {
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   try {
     const files = await auditPublicArtifact(process.argv[2] ?? 'apps/web/dist');
-    console.log(`PUBLIC_ARTIFACT_PASS ${files.length} files; local privacy/closure check only, publication rights unresolved`);
+    console.log(`PUBLIC_ARTIFACT_PASS ${files.length} files; local privacy/closure check only. See THIRD-PARTY-NOTICES.md for source permissions`);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

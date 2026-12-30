@@ -23,6 +23,7 @@
   "scripts": {
     "dev": "node node_modules/vite/bin/vite.js",
     "build": "node ../../node_modules/typescript/bin/tsc --noEmit && node node_modules/vite/bin/vite.js build && node ../../scripts/audit-public-artifact.mjs dist",
+    "build:pages": "node node_modules/vite/bin/vite.js build --mode pages --outDir dist-pages && node ../../scripts/check-pages.mjs dist-pages",
     "typecheck": "node ../../node_modules/typescript/bin/tsc --noEmit"
   }
 }

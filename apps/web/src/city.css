@@ -183,3 +183,35 @@
  .with-activity .city-residents.observing{bottom:calc(34dvh + 12px);max-height:calc(66dvh - 120px)}
  .with-activity .city-header .city-wordmark{font-size:14px}
 }
+
+/* The standalone city has its own clock and no server presence count. */
+.city-start {position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#182635;color:#fff3dc}
+.city-start h1 {font:400 clamp(2rem,7vw,4rem) Georgia,serif;letter-spacing:.12em;margin:0}
+.city-start a {color:#ffdc93}
+.tab-world .city-header {background:linear-gradient(#152532da,#17273255);padding:20px 30px;gap:12px}
+.tab-world .city-wordmark {margin-right:auto}
+.tab-world .city-time {margin:0 12px}
+.tab-clock {display:flex;border-radius:24px;border:1px solid #ffeca685;background:#182632d9;overflow:hidden}
+.tab-clock button {background:none;border:0;min-height:40px;min-width:44px;padding:0 13px;font-size:13px}
+.tab-clock button+button {border-left:1px solid #ffeca652}
+.tab-clock button:hover,.tab-clock button[aria-pressed=true] {background:#ffe0a1;color:#182432}
+.tab-clock button:focus-visible {outline-offset:-4px}
+.tab-world .tab-status {margin:0;font-size:11px;letter-spacing:.02em;line-height:1.55}
+.tab-status strong {color:#ffe1a3}
+.tab-status a {color:inherit;text-underline-offset:3px}
+@media(max-width:1000px){
+  .tab-world .city-header {flex-wrap:wrap;gap:7px;padding:12px 16px}
+  .tab-world .city-time {margin:0}
+  .tab-world .city-time strong {font-size:15px}
+  .tab-world .city-wordmark {font-size:15px;letter-spacing:.17em}
+  .tab-world .world-index-button {min-height:34px;padding:7px 10px!important;font-size:11px!important}
+  .tab-clock button {padding:0 10px;font-size:12px;min-height:36px}
+}
+@media(max-width:640px){
+  .tab-world .city-time {display:block;font-size:0}
+  .tab-world .city-header {justify-content:space-between}
+  .tab-world .city-wordmark {width:calc(100% - 176px);min-width:135px;font-size:13px}
+  .tab-world .meridian-seal {width:25px;height:25px}
+  .tab-world .tab-status {font-size:10px}
+  .tab-world .city-footnote>div {max-width:100%}
+}

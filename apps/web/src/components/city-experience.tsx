@@ -81,10 +81,12 @@ const walkPad: {
 export function CityExperience() {
   const {
     projection,
-    connection
+    connection, tab
   } = useWorld();
   const [presentation, setPresentation] = useState<'map' | '3d'>(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('view') === 'map' ? 'map' : '3d');
-  const [activityOpen, setActivityOpen] = useState(true);
+  const [activityOpen, setActivityOpen] = useState(!tab);
+  const [pace, setPace] = useState<1 | 4>(1);
+  const [paused, setPaused] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   useEffect(() => {
     const update = () => setFullscreen(document.fullscreenElement !== null);
@@ -261,15 +263,18 @@ export function CityExperience() {
     let active = true;
     setHistory([]);
     setHistoryState('Loading saved-world changes');
-    void fetch('/world', {
+    const historyPage = tab ? Promise.resolve().then(() => tab.history()) : fetch('/world', {
       headers: {
         accept: 'application/vnd.meridian.city-ledger+json',
         'x-meridian-history-limit': '20'
       },
       cache: 'no-store'
-    }).then(async response => {
+    }).then(response => {
       if (!response.ok) throw Error();
-      const page = PublicHistorySchema.parse(await response.json());
+      return response.json();
+    });
+    void historyPage.then(async payload => {
+      const page = PublicHistorySchema.parse(payload);
       if (page.streamId !== projection.streamId) throw Error();
       // History reads the service's current head, independently of the opening snapshot.
       // Give the verified SSE projection a bounded chance to catch that same-stream head.
@@ -284,7 +289,7 @@ export function CityExperience() {
       if (current.cursor < page.asOfCursor) throw Error();
       if (active) {
         setHistory(page.events);
-        setHistoryState('Changes since the public baseline');
+        setHistoryState(tab ? 'Latest changes in this tab' : 'Changes since the public baseline');
       }
     }).catch(() => {
       if (active && latestProjection.current?.streamId === projection.streamId) setHistoryState('Saved-world changes unavailable');
@@ -292,7 +297,7 @@ export function CityExperience() {
     return () => {
       active = false;
     };
-  }, [section, panel, projection?.streamId, historyRefresh]);
+  }, [section, panel, projection?.streamId, historyRefresh, tab]);
   const filteredResidents = (projection?.residents ?? []).filter(r => (!placeId || r.placeId === placeId) && `${r.name} ${r.occupation} ${label(r.task?.kind ?? 'unavailable')} ${placeName(r.placeId)} ${r.task?.partner ? residentName(r.task.partner.id) : ''}`.toLowerCase().includes(search.toLowerCase()));
   const current = destinations.find(d => d.id === view)!;
   const minute = projection?.minute,
@@ -303,7 +308,7 @@ export function CityExperience() {
     setPlace(null);
     setPanel(true);
   };
-  return <main className={`meridian-experience ${light}${mapPresentation ? " map-view" : ""}${activityOpen ? ' with-activity' : ''}`} id="city">
+  return <main className={`meridian-experience ${light}${tab ? " tab-world" : ""}${mapPresentation ? " map-view" : ""}${activityOpen ? ' with-activity' : ''}`} id="city">
   {!mapPresentation && <div className="world-vignette" aria-hidden="true" />}
   <header className="city-header">
     <a className="city-wordmark" href="#city" onClick={() => {
@@ -315,14 +320,23 @@ export function CityExperience() {
         setReset(n => n + 1);
       }}>
       <span className="meridian-seal">M</span>
-      <span>MERIDIAN<small>A LIVING WORLD</small></span>
+      <span>MERIDIAN<small>{tab ? 'BROWSER DEMO' : 'A LIVING WORLD'}</small></span>
     </a>
     <div className="city-time">
       <span>World time<strong>
           {clock}
         </strong></span>
     </div>
-    <WatchingNow />
+    {tab ? <div className="tab-clock" role="group" aria-label="Simulation controls">
+      <button onClick={() => { tab.setRate(paused ? pace : 0); setPaused(!paused); }}>
+        {paused ? 'Resume' : 'Pause'}
+      </button>
+      <button aria-label="Four times speed" aria-pressed={pace === 4} onClick={() => {
+        const speed = pace === 4 ? 1 : 4;
+        setPace(speed);
+        if (!paused) tab.setRate(speed);
+      }}>{pace}×</button>
+    </div> : <WatchingNow />}
     <button ref={indexButton} className="world-index-button" aria-controls="city-residents" aria-expanded={panel} onClick={() => open('residents')}>World index ↗</button>
     {!activityOpen && <button className="world-index-button" onClick={() => setActivityOpen(true)}>Show activity</button>}
     {typeof document.documentElement.requestFullscreen === 'function' && <button className="world-index-button" onClick={() => {
@@ -404,7 +418,9 @@ export function CityExperience() {
   </div>}
   <div className="city-footnote">
     <div>
-      <WorldStatus connection={connection} />
+      {tab && connection === 'live' ? <p className="tab-status">
+        <strong>{paused ? 'Paused' : 'Running in this tab'}</strong> · Refresh starts a new city · <a href="https://github.com/CreeleyDigitalSystems/meridian-public">GitHub ↗</a>
+      </p> : <WorldStatus connection={connection} />}
       {!projection && <p>No verified public view available. Architectural preview; construction unavailable.</p>}
       <div className="city-ledger-controls">
         <button onClick={() => open('history')}>Recent public changes</button>

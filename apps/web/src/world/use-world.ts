@@ -5,12 +5,15 @@ import { createWorldClient, type WorldClient } from './world-client.js';
 import { createIndexedDbProjectionStorage, createProjectionCache, type ProjectionCache } from './projection-cache.js';
 import { publicCityView, validateCurrentPublicSnapshot, type PublicCityView } from './public-world.js';
 export type WorldConnection = 'live' | 'reconnecting' | 'offline-stale';
+import type { TabCity } from './tab-city.js';
 export interface WorldRuntimeDependencies {
+  tab?: TabCity;
   client: WorldClient;
   cache: ProjectionCache;
   now(): Date;
 }
 export interface WorldRuntimeState {
+  tab?: TabCity;
   facts: readonly PublicFact[];
   /** Bounded presentation subset of already validated events, never a substitute replay ledger. */
   recentChanges: readonly {cursor: number; minute: number; operations: readonly PublicOperation[]}[];
@@ -25,7 +28,7 @@ export function WorldRuntimeProvider({
 }: PropsWithChildren<{
   dependencies?: WorldRuntimeDependencies;
 }>) {
-  const runtime = useMemo(() => dependencies ?? {
+  const runtime = useMemo<WorldRuntimeDependencies>(() => dependencies ?? {
     client: createWorldClient({
       fetch: globalThis.fetch,
       createEventSource: url => new EventSource(url)
@@ -34,6 +37,7 @@ export function WorldRuntimeProvider({
     now: () => new Date()
   }, [dependencies]);
   const [state, setState] = useState<WorldRuntimeState>({
+    ...(runtime.tab && { tab: runtime.tab }),
     facts: [],
     recentChanges: [],
     projection: null,
@@ -67,6 +71,7 @@ export function WorldRuntimeProvider({
       const result = (op: PublicOperation) => op.op === 'put' && outcomes.has(op.fact.code);
       const operations = [...highlights.filter(result), ...highlights.filter(op => !result(op))].slice(0, 24);
       setState(current => ({
+        ...(runtime.tab && { tab: runtime.tab }),
         facts: s.facts,
         recentChanges: event ? [...current.recentChanges.filter(e => e.cursor !== event.cursor), {cursor: event.cursor, minute: event.minute, operations}].slice(-12) : [],
         projection: publicCityView(s),
@@ -136,7 +141,7 @@ export function WorldRuntimeProvider({
     const online = () => {
       void refresh();
     };
-    window.addEventListener('online', online);
+    if (!runtime.tab) window.addEventListener('online', online);
     return () => {
       active = false;
       generation++;
