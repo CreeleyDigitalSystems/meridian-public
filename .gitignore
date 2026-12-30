@@ -1,5 +1,6 @@
 node_modules/
 apps/web/dist/
+apps/web/dist-pages/
 .meridian-demo/
 .test-data/
 *.sqlite

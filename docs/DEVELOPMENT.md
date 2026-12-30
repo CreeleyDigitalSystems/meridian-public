@@ -49,3 +49,11 @@ pnpm verify:public
 ```
 
 Protected-branch enforcement and private security reporting require repository settings; files alone do not enable them. There is no deployment workflow or automatic release. See [SECURITY.md](../SECURITY.md) before reporting sensitive material.
+
+## Browser-only edition
+
+The [public demo](https://creeleydigitalsystems.github.io/meridian-public/) runs a fresh 24-resident city in each tab. It starts from the local demo seed. Pause, change the speed or use the map view. Background tabs pause after any minute already in progress. A reload starts again. Different visitors have separate cities.
+
+After the frozen install above, run `pnpm --filter @meridian/web build:pages`. This builds and checks `apps/web/dist-pages`. Preview that directory on localhost or HTTPS. The relative asset links support a project subdirectory. The Pages branch contains just this output and an empty `.nojekyll` file. Keep the bundled notices. Never publish the checkout or a saved city.
+
+This edition uses the engine and the same public observations as the local demo. It keeps its last 20 updates in memory. Its content security policy blocks connections to services. There is no model invocation, API key, analytics, service worker or shared database. The normal local build retains its separate service and public artefact audit.

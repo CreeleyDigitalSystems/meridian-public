@@ -19,8 +19,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 202,
-      "sha256": "def0ac8e83c58da83572f9eab5987eecfc0286a887055e54f60f3a5fae965373",
+      "bytes": 223,
+      "sha256": "93cb5ee46a8bf1dcaaeb028f91884fb42709e63c0a516e2956f2ee81968ecdd6",
       "sourceSha256": "b17f6ac6e0502db322fb3a2b41f3c8da9379f057d5134bd3a38ba4c7f8cf08f0",
       "action": "replace"
     },
@@ -96,8 +96,8 @@
     },
     {
       "path": "apps/web/package.json",
-      "bytes": 897,
-      "sha256": "1590133dc14cb29a1b673e4ee0243a748cf03603f3f76dbd667ef6df3d3ff611",
+      "bytes": 1042,
+      "sha256": "e274fcbcffbc5a914eb130d96bb999d29d4a2019cf56b44c21e74769a84dee98",
       "sourceSha256": "6e1e12049ce15af2e875c70eb90a329de33067aa65ae3333e75d2cf76ae62ce7",
       "action": "replace"
     },
@@ -117,15 +117,15 @@
     },
     {
       "path": "apps/web/src/city.css",
-      "bytes": 25641,
-      "sha256": "5e971dadf0d767e8fdfb149972b8a2c56281fe407cf3751502bfaf6c42d01643",
+      "bytes": 27530,
+      "sha256": "ecf6944b8acb0c631f1f10e8dc8b37097f2fc80e15324a109430803b79da1f87",
       "sourceSha256": "5e971dadf0d767e8fdfb149972b8a2c56281fe407cf3751502bfaf6c42d01643",
-      "action": "copy"
+      "action": "adapt"
     },
     {
       "path": "apps/web/src/components/city-experience.tsx",
-      "bytes": 26671,
-      "sha256": "158a3b4f38214fff4e692d61dcb9c301656196f08e66adae37678d6f85d3243f",
+      "bytes": 27707,
+      "sha256": "3e213896bb7dc91312c58866eb18c1a7e8160ebdd523c5c5832653f5f84947e3",
       "sourceSha256": "2bb303aaac45b5835778bd69d98874ee0cf229bd872dc511ce5b7f4a1ec520f8",
       "action": "replace"
     },
@@ -166,10 +166,10 @@
     },
     {
       "path": "apps/web/src/main.tsx",
-      "bytes": 430,
-      "sha256": "9ed2d90cbd45cea45412c4fc10e95074e62020399dc9bd5664367e1a6ee491b2",
+      "bytes": 1104,
+      "sha256": "93fa87bef6e2cce74a2707ef50a0519e498706f502a02e8721418254378f6ae3",
       "sourceSha256": "9ed2d90cbd45cea45412c4fc10e95074e62020399dc9bd5664367e1a6ee491b2",
-      "action": "copy"
+      "action": "adapt"
     },
     {
       "path": "apps/web/src/register-service-worker.ts",
@@ -214,9 +214,16 @@
       "action": "replace"
     },
     {
+      "path": "apps/web/src/world/tab-city.ts",
+      "sourceSha256": null,
+      "action": "authored",
+      "bytes": 2066,
+      "sha256": "95f4892b3254dcd4f32d888b59cc349d51d464d994f9517b26e84e2684368328"
+    },
+    {
       "path": "apps/web/src/world/use-world.ts",
-      "bytes": 6079,
-      "sha256": "c0e4dba5ef24a4c13a835f53a200f8b9b59d7aa86fb4c0f06542ebdb7d3a3ccc",
+      "bytes": 6299,
+      "sha256": "11763372bef1a436ecc4b2ef2b739f0d0086322885d69825ccfbcddf020c8379",
       "sourceSha256": "b6d450b2fd3093546979ab8e035b433f6a8a981d8fb36a03f070927b330a4053",
       "action": "replace"
     },
@@ -236,8 +243,8 @@
     },
     {
       "path": "apps/web/vite.config.ts",
-      "bytes": 2842,
-      "sha256": "cfdee7f107c4f3b35994d054c1410a5c370d2cd8c2ffb4006cb0a2fb24d17d00",
+      "bytes": 3896,
+      "sha256": "406586ad80c845623e73309dac3772a116b960c9e643f336dd4efaab769c1eec",
       "sourceSha256": "ffd82911142e7db082737d8aa01bd7e29252bf9a4a35744a80c18e38fe7220de",
       "action": "replace"
     },
@@ -254,6 +261,13 @@
       "sha256": "fbf65d2a5a846479bd925d3bff97e011f144f16e7d70709d7590d55c83fd2d51",
       "sourceSha256": null,
       "action": "adapt"
+    },
+    {
+      "path": "apps/world-service/src/demo/browser-city.ts",
+      "sourceSha256": null,
+      "action": "authored",
+      "bytes": 3545,
+      "sha256": "6db0ca52ec7d3f5b4dde4d29ac44644b440283ddbd81fff3c99b438e86c03cf4"
     },
     {
       "path": "apps/world-service/src/demo/engine.ts",
@@ -298,6 +312,13 @@
       "action": "replace"
     },
     {
+      "path": "apps/world-service/src/public-facts.ts",
+      "sourceSha256": null,
+      "action": "authored",
+      "bytes": 32646,
+      "sha256": "be1209dece56d7fcd4db068cc3bc6c0119805f3498ebe994245ddfbe80c9ea3a"
+    },
+    {
       "path": "apps/world-service/src/public-observer/presence.ts",
       "bytes": 5217,
       "sha256": "bdaddb32eec74cbdbad05927b92776e31a320cc17d8168c2deea228984c8f680",
@@ -313,8 +334,8 @@
     },
     {
       "path": "apps/world-service/src/public-world-projection.ts",
-      "bytes": 33714,
-      "sha256": "9f5ddb0f7d01aba22561b65d8b573d14f38a6b9199b4b46370ff9190e728e224",
+      "bytes": 1881,
+      "sha256": "35562d8abdb9e80ac34ef014f633830b5d3fa8ba2a5f7281a9bf42d78b23539e",
       "sourceSha256": "bd15e809cca99c24e971ddddea837552daa21c4f36932d8ed1963e2a8a3c26cd",
       "action": "replace"
     },
@@ -441,8 +462,8 @@
       "path": "docs/DEVELOPMENT.md",
       "sourceSha256": null,
       "action": "authored",
-      "bytes": 5757,
-      "sha256": "358e846f56a5d37523d20f04944506081d8015972325ef8f336849e61847898a"
+      "bytes": 6826,
+      "sha256": "f64f05e7019fa84cbd18442556ff156c310936dc078f92ca03b4a3ccac0d2483"
     },
     {
       "path": "docs/media/README.md",
@@ -817,8 +838,8 @@
     },
     {
       "path": "packages/visual-world/src/city-kit.tsx",
-      "bytes": 1259,
-      "sha256": "0af6d706ce82eeac0cbe60a3013b85fc3c62d80cddb43bf2f4e40cf7e5ef369d",
+      "bytes": 4035,
+      "sha256": "da14f66a96f03c397c4fdf972514beeeb7e1b0a71b7b001835381c96ef76a63d",
       "sourceSha256": "701730cd6b4f7587c8a96e9a5de1b84adca3a0a352b09f3b978f5650bfebd4c6",
       "action": "replace"
     },
@@ -1419,10 +1440,17 @@
     },
     {
       "path": "scripts/audit-public-artifact.mjs",
-      "bytes": 5307,
-      "sha256": "88d6ad4e78eebc9f670e48072c977e335ce6e35ad6e4f19fa46af28f031bb221",
+      "bytes": 5327,
+      "sha256": "01f66bc5b763132df971652fa73311304b2a5620ab71c96fa5251ba6f349b132",
       "sourceSha256": "d2b0472d3d70cf3ef17b6c49c176f383d23be6c63d2c48305198114a39e65cfd",
       "action": "replace"
+    },
+    {
+      "path": "scripts/check-pages.mjs",
+      "sourceSha256": null,
+      "action": "authored",
+      "bytes": 2286,
+      "sha256": "c024f3a9068061a021ff88ea18ac3e29adbeee0535a02ec8eaf0e21d46fcef5e"
     },
     {
       "path": "scripts/containment/workbench-runner.mjs",
@@ -1479,6 +1507,13 @@
       "sha256": "17f9626719a36d07f44f09d907fc8df055cb5ac372fb0af711e88e8f16cfb5a0",
       "sourceSha256": null,
       "action": "authored"
+    },
+    {
+      "path": "tests/browser-city.test.mjs",
+      "sourceSha256": null,
+      "action": "authored",
+      "bytes": 2223,
+      "sha256": "203515cb599642eaf626bf96baf92d6d48c1aa22323676b24e2b8132d50760e0"
     },
     {
       "path": "tests/canonical-method.test.mjs",

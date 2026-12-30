@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { PUBLIC_RETIREMENT_WORKER } from "../../scripts/public-retirement-worker.mjs";
 import { PUBLIC_ASSETS } from "../../scripts/public-asset-manifest.mjs";
-function publicAssets(): import("vite").Plugin {
+function publicAssets(pages: boolean): import("vite").Plugin {
   return {
     name: "admitted-public-assets",
     configureServer(server) {
@@ -19,6 +19,7 @@ function publicAssets(): import("vite").Plugin {
         fileName: file.path,
         source: readFileSync(resolve(import.meta.dirname, "public", file.path))
       });
+      if (pages) return;
       this.emitFile({
         type: "asset",
         fileName: "sw.js",
@@ -45,13 +46,26 @@ function publicAssets(): import("vite").Plugin {
 }
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  base: mode === "pages" ? "./" : "/",
   publicDir: false,
   build: {
     target: "esnext",
     sourcemap: false
   },
-  plugins: [react(), publicAssets()],
+  plugins: [react(), publicAssets(mode === "pages"), {
+    name: "browser-demo-shell",
+    transformIndexHtml(html) {
+      if (mode !== "pages") return html;
+      const policy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; " +
+        "img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'";
+      return html.replace("<head>", '<head><meta http-equiv="Content-Security-Policy" content="' + policy + '">')
+        .replace("Meridian — fictional local city", "Meridian — A city built by its residents")
+        .replace("</head>", '<meta name="description" content="Explore a city of 24 residents. Follow Luna, ride the rail and watch the frontier grow in your browser."></head>')
+        .replace('<div id="root"></div>', '<div id="root"><main class="city-start"><h1>Meridian</h1>' +
+          '<p role="status">Opening the Founding District…</p><noscript>Enable JavaScript to run this city.</noscript></main></div>');
+    }
+  }],
   // Same-origin proxies for both local previews (`vite dev` and `vite preview`).
   // The web app never names another origin; every world route goes to the
   // loopback service. The read-only decision history is served under /world
@@ -72,4 +86,4 @@ export default defineConfig({
       // Object form: the string shorthand sets changeOrigin, which rewrites Host and is refused.
     }
   }
-});
+}));
