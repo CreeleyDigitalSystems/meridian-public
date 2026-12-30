@@ -1,0 +1,1 @@
+import{u as e}from"./city-plan-DqaHwfkQ.js";export{e as setPlanPopulation};
